@@ -1,86 +1,126 @@
-# IconForge AI
+# Icon Forge AI Studio
 
-## Description
+Je souhaite créer une application web Frontend nommée **IconForge AI**.
 
-Hackathon d’AI Engineering pour étudiants de niveau M2 disposant pour le Parcours IMTICIA (www.ispm-edu.com).
+Le projet est réalisé dans le cadre d'un Hackathon d'AI Engineering.
 
-L’objectif est de construire un système capable de générer une **famille cohérente d’icônes SVG** à partir de concepts exprimés en langage naturel, en respectant une charte graphique imposée et lue à l’exécution.
+Important :
 
-La charte graphique est une adaptation pédagogique créée pour l’épreuve. Le challenge n’est affilié à aucune marque existante.
+- Génère un projet complet exportable et modifiable en local.
 
-## Démarrage rapide
+- Utilise React + TypeScript + Vite + Tailwind CSS.
 
-1. Lire `Sujet - Clinique IMTICIA.pdf` et faire lire `brand-guidelines.md` par le programme à l’exécution.
-2. Faire analyser la collection du dossier `references/` sans la recopier ni figer ses valeurs dans le code.
-3. Développer un système exposant le contrat décrit dans `benchmark/README.md` et résolvant la charte relativement à la racine du dépôt.
-4. Générer les concepts de `benchmark/public-concepts.json`.
-5. Installer Inkscape puis vérifier les SVG du profil public avec `python tools/validate_svg.py outputs/public/ --requests benchmark/public-concepts.json`.
-6. Copier `readme-model.md` sous le nom `README.md` dans le dépôt de remise et le compléter. Le même canevas est également fourni dans `submission-template/README.md`.
-7. Avant la remise, tester sans modifier le code une charte variante et un autre dossier de références placés aux mêmes emplacements.
+- Le projet doit fonctionner avec `npm install` puis `npm run dev`.
 
-## Génération SVG avec Gemini
+- Le code doit être propre, organisé et facilement maintenable.
 
-L'adaptateur `generate.py` utilise `gemini-3.6-flash` via l'API Gemini lorsque
-`GEMINI_API_KEY` est défini. Pour stocker la clé localement, copiez
-`.env.example` vers `.env`, puis renseignez `.env` :
+- Toute l'interface doit être en **français**.
 
-```bash
-cp .env.example .env
-```
+- Le backend sera développé plus tard avec FastAPI, donc utilise uniquement des données fictives (mock).
 
-```dotenv
-GEMINI_API_KEY=votre-vraie-cle
-GEMINI_MODEL=gemini-3.6-flash
-```
+J'ai déjà :
 
-`.env` est ignoré par Git et la clé n'est jamais écrite dans le code :
+- un logo (logo_ispm.png)
 
-```bash
-python generate.py \
-	--input benchmark/public-concepts.json \
-	--output outputs/public/
-```
+- une palette de couleurs officielle (en reference avec le logo_ispm.png)
 
-Le programme relit `brand-guidelines.md` et `references/` à chaque exécution,
-construit le prompt à partir de la spécification extraite, puis valide chaque
-SVG avec `tools/validate_svg.py`. Le modèle peut être changé avec
-`GEMINI_MODEL` ou `--model`.
+Prévois une structure permettant de modifier facilement le logo et les couleurs.
 
-Si Gemini retourne un SVG techniquement invalide, les erreurs précises du
-validateur sont réinjectées dans le prompt et le fichier est régénéré, avec un
-maximum de trois tentatives par concept.
+Le design doit être moderne, élégant, minimaliste, professionnel et responsive, avec une expérience utilisateur digne d'une plateforme d'IA.
 
-En cas d'indisponibilité temporaire de Gemini (`429`, `500` ou `503`), le
-générateur effectue trois nouvelles tentatives avec un délai progressif. Si le
-service reste indisponible, il utilise automatiquement le fallback local.
+L'application doit contenir :
 
-Sans clé API, un fallback local déterministe produit des SVG conformes aux
-contraintes techniques afin de permettre l'exécution et les tests hors ligne.
-Ce fallback est une solution de secours technique, pas une évaluation de la
-fidélité sémantique du concept.
+• Une barre latérale avec :
 
-Dépendances Python :
+- Tableau de bord
 
-```bash
-pip install -r requirements.txt
-```
+- Générer une icône
 
-## Lancer l'interface complète
+- Spécification de la marque
 
-Dans un premier terminal, démarrer l'API Python :
+- Validation
 
-```bash
-python3 api_server.py
-```
+- Historique
 
-Dans un second terminal, démarrer l'interface :
+- Paramètres
 
-```bash
-cd front-end
-npm install
+Le tableau de bord doit afficher :
+
+- l'état du système
+
+- le nombre d'icônes générées
+
+- les dernières générations
+
+La page "Générer une icône" doit contenir :
+
+- un champ pour saisir un concept
+
+- un bouton "Générer"
+
+- un aperçu SVG
+
+- les boutons Télécharger, Copier et Ouvrir
+
+- un score de génération
+
+La page "Spécification de la marque" doit afficher :
+
+- Palette
+
+- Géométrie
+
+- Traits
+
+- Style
+
+- Éléments interdits
+
+- Références
+
+La page "Validation" doit afficher les vérifications :
+
+- SVG valide
+
+- XML valide
+
+- ViewBox
+
+- Palette
+
+- Stroke
+
+- Nombre de couleurs
+
+- Score global
+
+La page "Historique" doit afficher les générations précédentes.
+
+La page "Paramètres" doit permettre de sélectionner le modèle IA, de changer le thème et de configurer l'API. 
+
+Ajoute également une visualisation du pipeline IA :
+
+Concept → Brand Reader → SVG Analyzer → Prompt Builder → LLM → Génération SVG → Validation → Score.
+
+Je veux une interface très professionnelle, moderne et facilement connectable à une API FastAPI.
+
+This project was built with [Lovable](https://lovable.dev).
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d126fe5f-7cc8-4f46-a19f-5b67e8ec0d5c).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+
+```sh
+git clone <this-repository-url>
+cd <repository-name>
+npm i
 npm run dev
 ```
-
-L'interface appelle `http://127.0.0.1:8000/api/v1/generate`. La clé Gemini
-reste uniquement côté API, dans `.env`. Sans clé ou si Gemini est indisponible,
-l'API utilise le fallback local déterministe.
